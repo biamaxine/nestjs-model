@@ -1,12 +1,19 @@
 import { Controller, Get } from '@nestjs/common';
 import { AppService } from './app.service';
+import { ApiData, ApiDataInstance } from './shared/constants/api-data';
+import { ApiOkResponse } from '@nestjs/swagger';
 
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) {}
+  constructor(private readonly service: AppService) {}
 
   @Get()
-  getHello(): string {
-    return this.appService.getHello();
+  @ApiOkResponse({
+    description: 'Api Home',
+    type: ApiData,
+    example: ApiDataInstance,
+  })
+  READ(): ApiData {
+    return this.service.read();
   }
 }
